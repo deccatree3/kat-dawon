@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>review_process_katchers</title>
+<style>
+:root {
+    --bg: #fbfbfb;
+    --fg: #1f2328;
+    --muted: #57606a;
+    --accent: #0969da;
+    --rule: #d0d7de;
+    --code-bg: #f6f8fa;
+    --quote-border: #d0d7de;
+    --quote-bg: #f6f8fa;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
+                 "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", "Noto Sans KR", sans-serif;
+    font-size: 17px;
+    line-height: 1.85;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 56px 28px 96px;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 700;
+    line-height: 1.35;
+    margin-top: 2em;
+    margin-bottom: 0.6em;
+    letter-spacing: -0.01em;
+}
+
+h1 {
+    font-size: 2.0em;
+    border-bottom: 2px solid var(--rule);
+    padding-bottom: 0.35em;
+    margin-top: 0.2em;
+}
+
+h2 {
+    font-size: 1.55em;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.3em;
+}
+
+h3 { font-size: 1.25em; }
+h4 { font-size: 1.08em; color: var(--muted); }
+
+p { margin: 0.9em 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+ul, ol { padding-left: 1.6em; margin: 0.7em 0; }
+li { margin: 0.35em 0; }
+
+li > ul, li > ol { margin: 0.25em 0; }
+
+blockquote {
+    margin: 1em 0;
+    padding: 0.6em 1em;
+    border-left: 4px solid var(--quote-border);
+    background: var(--quote-bg);
+    color: var(--muted);
+    border-radius: 0 6px 6px 0;
+}
+
+blockquote p { margin: 0.3em 0; }
+
+code {
+    font-family: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+    font-size: 0.92em;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+pre {
+    background: var(--code-bg);
+    padding: 14px 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+    line-height: 1.55;
+}
+
+pre code {
+    background: transparent;
+    padding: 0;
+    font-size: 0.9em;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 2em 0;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1em 0;
+    font-size: 0.95em;
+}
+
+th, td {
+    border: 1px solid var(--rule);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th { background: var(--code-bg); font-weight: 600; }
+
+strong { color: #0a0a0a; }
+
+h2:first-of-type { margin-top: 0.5em; }
+
+@media print {
+    body { font-size: 12pt; background: white; }
+    main { padding: 0; max-width: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0d1117;
+        --fg: #e6edf3;
+        --muted: #8b949e;
+        --accent: #58a6ff;
+        --rule: #30363d;
+        --code-bg: #161b22;
+        --quote-border: #30363d;
+        --quote-bg: #161b22;
+    }
+    strong { color: #f0f6fc; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1 id="2026-11">캐처스 월 청구서 검토 기준 (태영, 2026-11 청구분으로 사용자와 확인)</h1>
+<p>검토본 요약 시트 구조: E~G = 당월 청구, K~M = 전월 값(전월 검토본 E~G), O·P = GAP, Q = 검토 결과(<code>-</code> 또는 코멘트), R = 판단 기준.<br />
+원칙: <strong>청구서에 있는 내역의 정상 여부만</strong> 판단한다(이지어드민에만 있는 송장은 보지 않음). "발생 안 하면 정상" 항목은 0이면 바로 <code>-</code>.</p>
+<table>
+<thead>
+<tr>
+<th>행</th>
+<th>항목</th>
+<th>판단 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25</td>
+<td>보관료</td>
+<td>세부 내역 미제공 → 청구서대로. 전월 PLT 비교 + 당월 대량 입출고(입고·BTOB·밀크런·용차)가 있었으면 그만큼 증감했는지만 본다. 참고: AJ+KPP+일회용 파렛트 합계(11월 57+40+50=147)와 일치</td>
+</tr>
+<tr>
+<td>26</td>
+<td>system WMS</td>
+<td>수량·단가 전월과 동일 (1 × 500,000)</td>
+</tr>
+<tr>
+<td>27</td>
+<td>BTOC택배비</td>
+<td>출고택배(cj) 판단1/판단2 절차(아래). 판단1 KSE 건수 = 해외포장비 시트 건수(송장 일치)</td>
+</tr>
+<tr>
+<td>28</td>
+<td>추가운임</td>
+<td>제주·도서 외곽운임이면 정상. 건당 금액 확인(3,000원)</td>
+</tr>
+<tr>
+<td>29</td>
+<td>포장비</td>
+<td>청구서 원본 수량 = BTOC택배비 건수. 박스 단위 과금 → 추가송장(박스추가)도 1건으로 정상</td>
+</tr>
+<tr>
+<td>33</td>
+<td>반품 택배</td>
+<td>반품택배 시트와 일치. 반품자에게 실제 출고 기록이 있는지 참고 확인</td>
+</tr>
+<tr>
+<td>34</td>
+<td>반품 작업비</td>
+<td>반품 택배 수량과 동일 × 700</td>
+</tr>
+<tr>
+<td>36</td>
+<td>입고 PLT</td>
+<td>입고 시트와 일치. 내역이 있으면 운영자가 당월 생산·입고와 대조(Claude는 목록 정리까지)</td>
+</tr>
+<tr>
+<td>40</td>
+<td>PLT 보관(아주·KPP)</td>
+<td>KPP,아주 시트 AJ+KPP 합계(일회용 제외) × 40원. 일별 수량 변동 확인</td>
+</tr>
+<tr>
+<td>47~50</td>
+<td>부자재</td>
+<td>전월 대비 BTOC 출고량 추세와 비슷하면 정상. 출고 대비 부자재가 비정상 증가 → 클레임/문의. 반대로 출고가 크게 늘었는데 부자재가 그대로인 것도 <strong>체크해서 기록</strong>(우리 유리하더라도)</td>
+</tr>
+<tr>
+<td>30~32, 37~39, 41~46</td>
+<td>번들·BTOB·택배입고·컨테이너·이동·임가공·용차·착불·실사·클레임</td>
+<td>발생 안 하면 정상</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cj-1-2-apaq">출고택배(cj) 판단1 / 판단2 (AP·AQ열)</h2>
+<ul>
+<li>판단1 수식: 받는분(W)에 "KSE" → KSE / "쿠팡"·"로켓그로스" → 쿠팡 / "위킵" → 위킵 / 그 외 송장(H)을 확장주문검색 AF열(송장 숫자 보조열)에서 XLOOKUP → C열(출하의뢰번호=판매처), 없으면 "운영자 판단 필요"</li>
+<li>판단2: "운영자 판단 필요"·빈 값 → 운영자가 직접 판단해 코멘트(예: 모비나 수출 20건 "정상 - 수출건 대량 출고"). 나머지는 "정상"</li>
+<li>2026-11 재현: 523건 중 불일치 0</li>
+</ul>
+</main>
+</body>
+</html>
